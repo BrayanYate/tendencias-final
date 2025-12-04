@@ -1,97 +1,72 @@
-<div class="app-shell">
-  <!-- Sidebar izquierda -->
-  <aside class="sidebar">
-    <div class="logo-placeholder">
-      <!-- Aquí va el logo específico -->
-      LOGO
-    </div>
+<div class="app-shell" [class.sidebar-collapsed]="isSidebarCollapsed">
+  <app-sidebar class="sidebar-wrapper" [collapsed]="isSidebarCollapsed"></app-sidebar>
 
-    <div class="sidebar-text">
-      MOCKUP<br />
-      GRÁFICOS
-    </div>
-  </aside>
+  <main class="main" [class.expanded]="isSidebarCollapsed">
+    <app-topbar (toggleSidebar)="isSidebarCollapsed = !isSidebarCollapsed"></app-topbar>
 
-  <!-- Contenido principal -->
-  <main class="main">
-    <!-- Top bar -->
-    <header class="topbar">
-      <div class="topbar-left">
-        <div class="breadcrumbs">Lorem ipsum dolor amet</div>
-        <div class="summary-chip">
-          <span class="summary-label">TOTAL:</span>
-          <span class="summary-value">$157</span>
-        </div>
-        <button class="primary-btn">Button</button>
-        <button class="ghost-btn">More ▾</button>
-      </div>
-
-      <div class="topbar-right">
-        <div class="icon-placeholder"></div>
-        <div class="icon-placeholder"></div>
-        <div class="avatar-placeholder">
-          <!-- Aquí va la foto de perfil -->
-          Avatar
-        </div>
-        <div class="profile-name">Name Lorem</div>
-      </div>
-    </header>
-
-    <!-- Grid principal -->
     <section class="dashboard-grid">
-      <!-- Card 1: Tabla -->
       <article class="card card-table">
-        <h2>Retención de los géneros</h2>
-
+        <h2>¿Cuáles son los juegos más jugados?</h2>
         <div class="table-wrapper">
           <table>
             <thead>
               <tr>
-                <th>Género</th>
-                <th>Usuarios activos (K)</th>
-                <th>7 Días</th>
-                <th>30 Días</th>
-                <th>60 Días</th>
+                <th *ngFor="let header of headers">{{ header }}</th>
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let g of genres">
-                <td class="genre-name">{{ g.name }}</td>
-                <td>{{ g.users }}</td>
-                <td>{{ g.r7 }}</td>
-                <td>{{ g.r30 }}</td>
-                <td>{{ g.r60 }}</td>
+              <tr *ngFor="let juego of topJugadosData, index as i">
+                <td>{{ i+1 }}</td>
+                <td>{{ juego.nombre }}</td>
+                <td>{{ juego.jugadores }}</td>
               </tr>
             </tbody>
           </table>
         </div>
       </article>
 
-      <!-- Card 2: Línea -->
       <article class="card card-line">
-        <h2>¿En qué meses se realizan más compras de juegos?</h2>
+        <h2>¿Cuántos juegos se publicaron por año?</h2>
 
         <div class="chart-wrapper">
           <canvas
             baseChart
-            [data]="purchasesLineData"
-            [options]="purchasesLineOptions"
+            [data]="juegosAnoBarData"
+            [options]="juegosAnoBarOptions"
+            [type]="'bar'"
+          ></canvas>
+        </div>
+
+        <div class="axis-label">Cantidad de juegos</div>
+      </article>
+
+
+      <!-- Card 2: Línea -->
+      <!-- <article class="card card-line">
+        <h2>¿Cuántos juegos se publicaron por año?</h2>
+
+        <div class="chart-wrapper">
+          <canvas
+            baseChart
+            [data]="juegosAnoLineData"
+            [options]="juegosAnoLineOptions"
             [type]="'line'"
           ></canvas>
         </div>
 
-        <div class="axis-label">Miles</div>
-      </article>
+        <div class="axis-label">Cantidad de juegos</div>
+      </article> -->
+
 
       <!-- Card 3: Pie -->
       <article class="card card-pie">
-        <h2>¿Qué géneros son más propensos a ser devueltos?</h2>
+        <h2>¿Cuáles son los géneros más populares?</h2>
 
         <div class="chart-wrapper chart-wrapper-pie">
           <canvas
             baseChart
-            [data]="refundPieData"
-            [options]="refundPieOptions"
+            [data]="topGenerosPieData"
+            [options]="topGenerosPieOptions"
             [type]="'pie'"
           ></canvas>
         </div>
@@ -99,17 +74,18 @@
 
       <!-- Card 4: Barras horizontales -->
       <article class="card card-bar">
-        <h2>¿Por qué motivos un jugador reembolsa un juego?</h2>
+        <h2>Top juegos según Metacritic</h2>
 
         <div class="chart-wrapper">
           <canvas
             baseChart
-            [data]="refundReasonsBarData"
-            [options]="refundReasonsBarOptions"
+            [data]="topMetacriticBarData"
+            [options]="topMetacriticBarOptions"
             [type]="'bar'"
           ></canvas>
         </div>
       </article>
+
     </section>
   </main>
 </div>

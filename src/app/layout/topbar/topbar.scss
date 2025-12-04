@@ -1,0 +1,20 @@
+.topbar-hamburger {
+  background: rgba(30, 35, 80, 0.8);
+  border: none;
+  color: #abb3ef;
+  width: 36px;
+  height: 36px;
+  font-size: 30px;
+  border-radius: 6px;
+  margin-right: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-placeholder img{
+    width: 25px;
+    height: 25px;
+    filter: invert(1);
+}
