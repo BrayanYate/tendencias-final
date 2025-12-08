@@ -63,26 +63,36 @@ export class App {
     });
   }
 
-
-
   getJuegosPorAno() {
     this.dataService.getJuegosPorAno().subscribe(data => {
       this.juegosAnoData = data;
 
-      const labels = data.map(item => item.año);
-      const values = data.map(item => Number(item.total));
+      const years = [...new Set(data.map(item => Number(item.año)))].sort();
 
-      this.juegosAnoBarData = {
-        labels,
-        datasets: [
-          {
-            ...this.juegosAnoBarData.datasets[0],
-            data: values,
-          },
-        ],
+      const genres = [...new Set(data.map(item => item.genero))];
+
+      const datasets = genres.map(gen => {
+        const points = years.map(year => {
+          const entry = data.find(item => Number(item.año) === year && item.genero === gen);
+          return entry ? Number(entry.total) : 0;
+        });
+
+        return {
+          label: gen,
+          data: points,
+          tension: 0.35,
+          fill: false,
+          borderWidth: 2,
+        };
+      });
+
+      this.juegosAnoLineData = {
+        labels: years,
+        datasets
       };
     });
   }
+
 
   getTopJugados() {
     this.dataService.getTopJugados().subscribe(data => {
@@ -118,25 +128,27 @@ export class App {
     });
   }
 
-
-  public juegosAnoBarData: ChartConfiguration<'bar'>['data'] = {
+  public juegosAnoLineData: ChartConfiguration<'line'>['data'] = {
     labels: [],
     datasets: [
       {
         label: 'Juegos por Año',
         data: [],
-        backgroundColor: 'rgba(0, 207, 220, 0.5)',
         borderColor: '#00cfdc',
-        borderWidth: 1,
+        backgroundColor: 'rgba(0, 207, 220, 0.2)',
+        tension: 0.35,
+        fill: true,
       },
     ],
   };
 
-  public juegosAnoBarOptions: ChartConfiguration<'bar'>['options'] = {
+  public juegosAnoLineOptions: ChartConfiguration['options'] = {
     responsive: true,
     plugins: {
       legend: {
-        display: false,
+        labels: {
+          color: '#abb3ef',
+        },
       },
     },
     scales: {
@@ -150,43 +162,6 @@ export class App {
       },
     },
   };
-
-
-
-  // public juegosAnoLineData: ChartConfiguration<'line'>['data'] = {
-  //   labels: [],
-  //   datasets: [
-  //     {
-  //       label: 'Juegos por Año',
-  //       data: [],
-  //       borderColor: '#00cfdc',
-  //       backgroundColor: 'rgba(0, 207, 220, 0.2)',
-  //       tension: 0.35,
-  //       fill: true,
-  //     },
-  //   ],
-  // };
-
-  // public juegosAnoLineOptions: ChartConfiguration['options'] = {
-  //   responsive: true,
-  //   plugins: {
-  //     legend: {
-  //       labels: {
-  //         color: '#abb3ef',
-  //       },
-  //     },
-  //   },
-  //   scales: {
-  //     x: {
-  //       ticks: { color: '#abb3ef' },
-  //       grid: { color: 'rgba(171, 179, 239, 0.15)' },
-  //     },
-  //     y: {
-  //       ticks: { color: '#abb3ef' },
-  //       grid: { color: 'rgba(171, 179, 239, 0.15)' },
-  //     },
-  //   },
-  // };
 
   // ====== PIE: Géneros más propensos a devoluciones ======
   public topGenerosPieData: ChartConfiguration<'pie'>['data'] = {
