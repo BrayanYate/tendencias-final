@@ -16,6 +16,7 @@ export interface MetacriticSteamReviews {
 }
 
 export interface JuegoAno {
+    genero: string;
     año: string;
     total: string;
 
